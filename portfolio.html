@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siddhartha Kakati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, young professional from Guwahati.
+   IDEA: an Assamese gamosa — white cloth, red woven border — framing a business portfolio.
+   COLOUR and TYPE: white ground, gamosa red #b3172d dominant, deep ink, muga-silk gold accent; Outfit 700 + Inter.
+   LAYOUT: full-width red hero band, then white sections with a woven-border divider, cards in a responsive grid. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#14100f);
+  --ink:light-dark(#1d1a19,#f3eeec);
+  --soft:light-dark(#5d5552,#bdb3af);
+  --red:#b3172d;
+  --red-deep:light-dark(#8e1022,#5a0b17);
+  --gold:#d4a72c;
+  --card:light-dark(#faf6f4,#1f1917);
+  --line:light-dark(#ece3df,#332926);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--red-deep);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,18px);flex-wrap:wrap}
+nav .brand{font-family:Outfit,Inter,sans-serif;font-weight:700;font-size:19px;text-decoration:none}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:999px;opacity:.9}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}
+
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hello{font-size:17px;color:#ffd9de;margin:0 0 10px}
+.hero h1{font-size:clamp(42px,6.4vw,72px);font-weight:700;letter-spacing:-.5px}
+.role{font-size:clamp(18px,2.1vw,22px);margin:16px 0 0;color:#fff;font-weight:500}
+.intro{font-size:17px;max-width:64ch;color:#ffe9ec;margin:14px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;border:2px solid #fff;cursor:pointer;font-family:inherit}
+.btn.solid{background:#fff;color:var(--red)}
+.btn.ghost{background:transparent;color:#fff}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.border-strip{height:22px;background:var(--bg)}
+.border-strip svg{display:block;width:100%;height:22px}
+
+/* sections */
+.kicker{color:var(--red);font-weight:600;font-size:15px;margin:0 0 8px}
+:root[data-theme=dark] .kicker{color:#ff8e9d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kicker{color:#ff8e9d}}
+h2{font-size:clamp(32px,4vw,46px);font-weight:700;margin-bottom:22px}
+.lead{font-size:17px;color:var(--soft);max-width:66ch;margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;gap:14px}
+.facts div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.facts div:last-child{border:0;padding:0}
+.facts dt{color:var(--soft);font-size:14.5px}
+.facts dd{margin:0;font-weight:600;text-align:right}
+
+/* education timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:18px}
+.timeline::before{content:"";position:absolute;left:84px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:34px;align-items:start;position:relative}
+.timeline .yr{font-family:Outfit,Inter,sans-serif;font-weight:700;font-size:20px;color:var(--red);text-align:right;white-space:nowrap;padding-top:14px}
+:root[data-theme=dark] .timeline .yr{color:#ff8e9d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .timeline .yr{color:#ff8e9d}}
+.timeline li::after{content:"";position:absolute;left:78px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.tcard h3{font-size:20px;font-weight:600}
+.tcard p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.score{font-family:Outfit,Inter,sans-serif;font-weight:700;font-size:18px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.score.now{background:var(--gold);color:#1d1a19;border-color:var(--gold)}
+
+/* experience */
+.exp{display:grid;gap:22px}
+.job{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.job header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding:22px 26px 0}
+.job h3{font-size:24px;font-weight:700}
+.job .org{color:var(--soft);margin:4px 0 0}
+.pill{font-size:14px;font-weight:600;background:var(--red);color:#fff;border-radius:999px;padding:5px 14px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:22px 26px 26px;counter-reset:s}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.step b{display:block;font-family:Outfit,Inter,sans-serif;font-size:17px;margin-bottom:4px}
+.step span{font-size:14.5px;color:var(--soft)}
+.step i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:700;font-size:14px;margin-bottom:10px}
+.job ul{margin:16px 26px 24px;padding-left:20px}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--red)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.sk h3{font-size:21px;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500}
+.tag.learn{border-style:dashed;border-color:var(--gold)}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0}
+
+/* interests */
+.int{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ic{border:1px solid var(--line);border-radius:18px;padding:20px 14px;text-align:center;background:var(--card)}
+.ic svg{width:44px;height:44px;display:block;margin:0 auto 10px}
+.ic b{font-family:Outfit,Inter,sans-serif;font-size:17px;font-weight:600}
+
+/* contact */
+.contact{background:var(--red-deep);color:#fff}
+.contact h2{color:#fff}
+.contact .lead{color:#ffdfe3}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.cc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px 22px}
+.cc small{display:block;color:#ffc9d0;font-size:14px;margin-bottom:4px}
+.cc strong{font-size:17px;overflow-wrap:anywhere}
+.copy{margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{background:var(--red-deep);color:#ffc9d0;text-align:center;font-size:14px;padding:0 18px 28px}
+
+@media(max-width:900px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .int{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .hero .wrap,.about,.skills,.cgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  nav .links{display:none}
+  .timeline::before{left:7px}
+  .timeline li{grid-template-columns:minmax(0,1fr);gap:6px;padding-left:30px}
+  .timeline li::after{left:0;top:4px}
+  .timeline .yr{text-align:left;padding-top:0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .int{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job header,.steps{padding-left:18px;padding-right:18px}
+  .job ul{margin-left:18px;margin-right:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Siddhartha Kakati</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/in/siddharth-kakati-ab1797426" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <p class="hello">Hello, I'm</p>
+      <h1>Siddhartha Kakati</h1>
+      <p class="role">MBA in Business Analytics &middot; Marketing graduate</p>
+      <p class="intro">I'm from Guwahati, Assam, and I'm studying for an MBA at Lovely Professional University. I've done field marketing research with dealers, and I've worked in my family business, so I'm used to dealing with customers directly. I learn fast and like getting things done.</p>
+      <div class="cta">
+        <a class="btn solid" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/siddharth-kakati-ab1797426" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="border-strip" aria-hidden="true">
+  <svg preserveAspectRatio="none" viewBox="0 0 100 22"><rect width="100" height="22" fill="url(#weave2)"/>
+    <defs><pattern id="weave2" width="6" height="22" patternUnits="userSpaceOnUse"><rect width="6" height="22" fill="#b3172d"/><path d="M0 11 L3 6 L6 11 L3 16Z" fill="none" stroke="#fff" stroke-width=".6"/></pattern></defs>
+  </svg>
+</div>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="kicker">About me</p>
+      <h2>Marketing background, learning analytics</h2>
+      <p class="lead">I graduated in 2025 with a BBA in Marketing from Gauhati University. I'm now doing an MBA in Business Analytics at the Mittal School of Business, Lovely Professional University. I'm interested in how businesses understand their customers. My internship at Dalmia Cement got me talking to dealers directly, and working in my family business taught me how a shop runs from day to day. I'm a hardworking, positive person who likes to lead and to solve problems.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Guwahati, Assam</dd></div>
+      <div><dt>Currently</dt><dd>MBA, Business Analytics</dd></div>
+      <div><dt>Graduated</dt><dd>BBA Marketing, 2025</dd></div>
+      <div><dt>Looking for</dt><dd>Marketing &amp; analytics roles</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="education" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Education</p>
+    <h2>Academic journey</h2>
+    <ol class="timeline" id="edu"></ol>
+  </div>
+</section>
+
+<section class="band" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Experience</p>
+    <h2>Where I've worked</h2>
+    <div class="exp">
+      <article class="job">
+        <header>
+          <div><h3>Marketing Intern</h3><p class="org">Dalmia Cement (Bharat) Ltd. &middot; BBA project internship</p></div>
+          <span class="pill">1 month</span>
+        </header>
+        <div class="steps">
+          <div class="step"><i>1</i><b>Field visits</b><span>Visited local dealer shops that sell Dalmia Cement.</span></div>
+          <div class="step"><i>2</i><b>Dealer feedback</b><span>Talked to dealers about how they see the brand.</span></div>
+          <div class="step"><i>3</i><b>Analysis</b><span>Sorted the feedback into strengths and weaknesses.</span></div>
+          <div class="step"><i>4</i><b>Report</b><span>Presented the findings and suggestions in my BBA project report.</span></div>
+        </div>
+      </article>
+      <article class="job">
+        <header>
+          <div><h3>Business Associate</h3><p class="org">Family business &middot; Guwahati</p></div>
+          
+        </header>
+        <ul>
+          <li>Helped with day-to-day operations, customer dealings and sales.</li>
+          <li>Learned to handle customers, manage stock and solve problems on the spot.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <header>
+          <div><h3>Branch Manager</h3><p class="org">Indian Postal Department</p></div>
+          <span class="pill">2 months</span>
+        </header>
+        <ul>
+          <li>Worked as a branch manager in the Indian Postal Department before starting my BBA.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Skills</p>
+    <h2>What I bring</h2>
+    <div class="skills">
+      <div class="sk">
+        <h3>Technical</h3>
+        <div class="tags" id="tech"></div>
+        <p class="note">Dashed outline: still learning.</p>
+      </div>
+      <div class="sk">
+        <h3>Strengths</h3>
+        <div class="tags" id="soft"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="interests" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Interests</p>
+    <h2>Outside of work</h2>
+    <div class="int" id="int"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <p class="kicker" style="color:#ffc9d0">Contact</p>
+    <h2>Let's connect</h2>
+    <p class="lead">I'm open to internships, live projects and entry-level roles in marketing and business analytics.</p>
+    <div class="cgrid">
+      <div class="cc"><small>Email</small><strong id="mail">mesk7.2003@gmail.com</strong><br><button class="copy" data-copy="mesk7.2003@gmail.com">Copy email</button></div>
+      <div class="cc"><small>Phone</small><strong>+91 60038 70314</strong><br><button class="copy" data-copy="+916003870314">Copy number</button></div>
+      <div class="cc"><small>LinkedIn</small><strong>siddharth-kakati</strong><br><a class="copy" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.linkedin.com/in/siddharth-kakati-ab1797426" target="_blank" rel="noopener">View profile</a></div>
+    </div>
+  </div>
+</section>
+<footer>&copy; 2026 Siddhartha Kakati</footer>
+
+<script>
+{
+  const edu=[
+    {yr:'Now',t:'MBA, Business Analytics',p:'Mittal School of Business, Lovely Professional University',s:'Pursuing',now:true},
+    {yr:'2025',t:'BBA, Marketing',p:'Gauhati University',s:'7.04 CGPA'},
+    {yr:'2022',t:'Class XII',p:'Sankardev Academy · AHSEC',s:'60%'},
+    {yr:'2019',t:'Class X',p:'Barkhetri Jatiya Vidyalaya · SEBA',s:'83%'}
+  ];
+  document.getElementById('edu').innerHTML=edu.map(e=>`<li><span class="yr">${e.yr}</span><div class="tcard"><div><h3>${e.t}</h3><p>${e.p}</p></div><span class="score${e.now?' now':''}">${e.s}</span></div></li>`).join('');
+
+  const tech=[['MS Word'],['MS Excel'],['MS PowerPoint'],['AI tools'],['Business analytics',1],['Market research']];
+  document.getElementById('tech').innerHTML=tech.map(([n,l])=>`<span class="tag${l?' learn':''}">${n}</span>`).join('');
+  const soft=['Leadership','Fast learner','Adaptable','Hardworking','Positive attitude','Action-oriented','Solution-oriented'];
+  document.getElementById('soft').innerHTML=soft.map(n=>`<span class="tag">${n}</span>`).join('');
+
+  const R='#b3172d',G='#d4a72c',K='currentColor';
+  const icons={
+    Movies:`<rect x="6" y="12" width="32" height="24" rx="4" fill="${R}"/><path d="M6 12l6-6h6l-6 6m6 0l6-6h6l-6 6m6 0l6-6h4v6" fill="none" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 19v10l8-5z" fill="#fff"/>`,
+    Acting:`<path d="M8 10h16v10a8 8 0 0 1-16 0z" fill="${R}"/><path d="M20 16h16v10a8 8 0 0 1-16 0z" fill="${G}"/><circle cx="13" cy="17" r="1.6" fill="#fff"/><circle cx="19" cy="17" r="1.6" fill="#fff"/><path d="M12 23q4 3 8 0" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="25" cy="23" r="1.6" fill="#1d1a19"/><circle cx="31" cy="23" r="1.6" fill="#1d1a19"/><path d="M24 31q4-3 8 0" stroke="#1d1a19" stroke-width="1.8" fill="none"/>`,
+    Music:`<path d="M18 30V10l18-4v20" fill="none" stroke="${K}" stroke-width="2.6"/><ellipse cx="13" cy="31" rx="6" ry="5" fill="${R}"/><ellipse cx="31" cy="27" rx="6" ry="5" fill="${G}"/>`,
+    Politics:`<path d="M8 18L22 8l14 10z" fill="${R}"/><rect x="10" y="20" width="4" height="14" fill="${K}"/><rect x="20" y="20" width="4" height="14" fill="${K}"/><rect x="30" y="20" width="4" height="14" fill="${K}"/><rect x="6" y="35" width="32" height="4" rx="1" fill="${G}"/>`,
+    Business:`<rect x="6" y="14" width="32" height="22" rx="4" fill="${R}"/><path d="M16 14v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" fill="none" stroke="${K}" stroke-width="2.4"/><rect x="6" y="22" width="32" height="3" fill="${G}"/>`
+  };
+  document.getElementById('int').innerHTML=Object.keys(icons).map(k=>`<div class="ic"><svg viewBox="0 0 44 44">${icons[k]}</svg><b>${k}</b></div>`).join('');
+
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+    const old=b.textContent;
+    try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';}
+    catch(e){b.textContent='Select and copy the text above';}
+    setTimeout(()=>{b.textContent=old},1800);
+  }));
+}
+</script>
+</body>
+</html>
